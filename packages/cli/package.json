@@ -1,0 +1,17 @@
+{
+  "name": "@sluss/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "sluss": "./src/bin.ts"
+  },
+  "dependencies": {
+    "@sluss/crypto": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "bunx tsc --noEmit",
+    "test": "bun test",
+    "build": "mkdir -p ../../dist && bun build src/bin.ts --compile --outfile ../../dist/sluss"
+  }
+}

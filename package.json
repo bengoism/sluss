@@ -1,0 +1,24 @@
+{
+  "name": "sluss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-knowledge encrypted airlock between mobile and remote terminals / AI agents",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun test packages/crypto packages/worker packages/cli",
+    "build:cli": "mkdir -p dist && bun build packages/cli/src/bin.ts --compile --outfile dist/sluss",
+    "generate:vectors": "bun run packages/crypto/scripts/generate-vectors.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "@types/bun": "latest",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
