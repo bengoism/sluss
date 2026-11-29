@@ -1,0 +1,11 @@
+# Comma-separated upload tokens (raw tokens OR pre-hashed sha256:<64-lowercase-hex>).
+# Prefer sha256:<hex> in production: printf '%s' 'my-secret-token' | shasum -a 256
+SLUSS_UPLOAD_TOKENS=dev-token-change-me
+
+# Optional: enable direct presigned R2 PUT URLs (recommended in production for large files).
+# When omitted, the worker automatically falls back to authenticated proxy upload at
+# PUT /v1/uploads/:id/blob, streaming straight into the DROPS_BUCKET R2 binding.
+# R2_ACCOUNT_ID=your-cloudflare-account-id
+# R2_ACCESS_KEY_ID=your-r2-s3-access-key-id
+# R2_SECRET_ACCESS_KEY=your-r2-s3-secret-access-key
+# R2_BUCKET_NAME=sluss-drops

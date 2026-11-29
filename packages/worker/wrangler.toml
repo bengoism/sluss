@@ -1,0 +1,22 @@
+name = "sluss-relay"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+MAX_DROP_BYTES = "104857600"
+DEFAULT_TTL_SECONDS = "3600"
+MAX_TTL_SECONDS = "86400"
+RATE_LIMIT_UPLOADS_PER_HOUR = "60"
+DAILY_QUOTA_BYTES = "1073741824"
+
+[[r2_buckets]]
+binding = "DROPS_BUCKET"
+bucket_name = "sluss-drops"
+
+[[durable_objects.bindings]]
+name = "DROP_ROOM"
+class_name = "DropRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DropRoom"]
